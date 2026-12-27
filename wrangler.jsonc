@@ -1,0 +1,9 @@
+// Hosts the game on Cloudflare. .assetsignore decides which files go up. Deploy: npx wrangler deploy
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "trust-issues",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "." },
+  "workers_dev": false,
+  "routes": [{ "pattern": "level-devil.game.byap.dev", "custom_domain": true }]
+}

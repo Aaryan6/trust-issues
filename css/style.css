@@ -1,0 +1,51 @@
+:root { --wall: #7a3b12; --air: #f2a541; --ink: #23100a; --lite: #fff1d0; color-scheme: dark; }
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html, body { height: 100%; overflow: hidden; background: var(--wall); }
+body { font: 24px/1.1 "Jersey 10", "Courier New", monospace; color: var(--lite); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+
+header { position: fixed; inset: 0 0 auto; display: flex; align-items: center; gap: 4px; padding: 6px 10px; pointer-events: none; }
+header button { pointer-events: auto; }
+#room { flex: 1; min-width: 0; padding-left: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#title { margin-left: 8px; }
+#count { padding: 0 8px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; border-radius: 0; touch-action: manipulation; }
+button:focus-visible { outline: 3px solid var(--lite); outline-offset: 2px; }
+.icon { width: 40px; height: 40px; padding: 8px; flex: none; }
+.icon:hover { background: var(--ink); }
+svg { display: block; width: 100%; height: 100%; fill: currentColor; }
+#sound .off, #sound[aria-pressed="true"] .on { display: none; }
+#sound[aria-pressed="true"] .off { display: inline; }
+
+#turn { display: none; position: fixed; inset: 64px 16px auto; text-align: center; }
+@media (orientation: portrait) { .touch #turn { display: block; } }
+
+#pads { display: none; }
+.touch #pads { display: block; }
+#pad-move, #pad-jump { position: fixed; bottom: 18px; height: 84px; border: 3px solid var(--lite); opacity: 0.75; touch-action: none; }
+#pad-move { left: 18px; width: 176px; display: flex; }
+#pad-move i { flex: 1; padding: 22px 26px; }
+#pad-move[data-dir="l"] i:first-child, #pad-move[data-dir="r"] i:last-child, #pad-jump[data-on="1"] { background: var(--ink); }
+#pad-jump { right: 18px; width: 96px; padding: 18px 24px; }
+@media (orientation: portrait) { #pad-move, #pad-jump { bottom: 70px; height: 104px; } #pad-move i { padding: 30px 26px; } #pad-jump { width: 120px; padding: 26px 34px; } }
+@media (max-height: 420px) { #pad-move, #pad-jump { bottom: 10px; height: 72px; } #pad-move i { padding: 16px 26px; } #pad-jump { padding: 12px 24px; } }
+
+.sheet { position: fixed; inset: 0; display: grid; place-items: center; overflow: auto; padding: 12px; background: color-mix(in srgb, var(--ink) 78%, transparent); touch-action: auto; }
+.sheet > div { width: min(320px, 100%); display: grid; gap: 8px; text-align: center; }
+.sheet h2 { font-size: 52px; font-weight: 400; line-height: 1; margin-bottom: 6px; }
+.sheet button { min-height: 44px; padding: 6px 14px; background: var(--wall); }
+.sheet button:hover:not(:disabled) { background: var(--air); color: var(--ink); }
+#e-stats { font-size: 28px; margin-bottom: 8px; }
+.keys { font-size: 20px; margin-top: 6px; }
+.touch .keys { display: none; }
+#m-rooms { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+#m-rooms button { padding: 0; }
+#m-rooms button:disabled { opacity: 0.35; cursor: default; }
+#m-rooms button[aria-current] { background: var(--lite); color: var(--ink); }
+@media (max-height: 460px) {
+  .sheet > div { width: min(560px, 100%); grid-template-columns: 1fr 1fr; }
+  .sheet h2, .sheet p, #m-rooms { grid-column: 1 / -1; }
+  .sheet h2 { font-size: 34px; margin: 0; }
+}
